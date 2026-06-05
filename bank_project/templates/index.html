@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BankSight AI — Term Deposit Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">BankSight <em>AI</em></span>
+    </div>
+    <div class="nav-links">
+      <a href="#predictor">Predictor</a>
+      <a href="#model">Model</a>
+      <a href="#insights">Insights</a>
+    </div>
+    <div class="nav-badge">Random Forest</div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Supervised Machine Learning · Bank Marketing Dataset
+    </div>
+    <h1 class="hero-title">
+      Predict Term Deposit<br/>
+      <span class="title-accent">Subscriptions</span>
+    </h1>
+    <p class="hero-subtitle">
+      A Random Forest Classifier trained on 16 features to determine whether a client will subscribe to a bank term deposit product — powered by the UCI Bank Marketing Dataset.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">16</span>
+        <span class="stat-label">Features</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">RF</span>
+        <span class="stat-label">Algorithm</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Classes</span>
+      </div>
+    </div>
+    <a href="#predictor" class="hero-cta">
+      Start Predicting
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="feature-cloud">
+      <span class="fc-tag fc-1">age</span>
+      <span class="fc-tag fc-2">balance</span>
+      <span class="fc-tag fc-3">duration</span>
+      <span class="fc-tag fc-4">job</span>
+      <span class="fc-tag fc-5">marital</span>
+      <span class="fc-tag fc-6">campaign</span>
+      <span class="fc-tag fc-7">poutcome</span>
+      <span class="fc-tag fc-8">education</span>
+      <span class="fc-tag fc-center">PREDICT</span>
+    </div>
+  </div>
+</section>
+
+<!-- Predictor Section -->
+<section class="predictor-section" id="predictor">
+  <div class="section-header">
+    <div class="section-tag">01 — Predictor</div>
+    <h2>Client Analysis Form</h2>
+    <p>Enter client information to generate a subscription prediction</p>
+  </div>
+
+  <div class="form-container">
+    <form id="predictForm" class="predict-form">
+
+      <!-- Personal Info Group -->
+      <div class="form-group-header">
+        <div class="group-icon">👤</div>
+        <div>
+          <div class="group-title">Personal Information</div>
+          <div class="group-sub">Demographic & financial profile</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Age</label>
+          <input type="number" name="age" min="18" max="95" value="41" required />
+          <span class="field-hint">18 – 95 years</span>
+        </div>
+        <div class="field">
+          <label>Job</label>
+          <select name="job" required>
+            <option value="admin.">Admin</option>
+            <option value="blue-collar">Blue-collar</option>
+            <option value="entrepreneur">Entrepreneur</option>
+            <option value="housemaid">Housemaid</option>
+            <option value="management" selected>Management</option>
+            <option value="retired">Retired</option>
+            <option value="self-employed">Self-employed</option>
+            <option value="services">Services</option>
+            <option value="student">Student</option>
+            <option value="technician">Technician</option>
+            <option value="unemployed">Unemployed</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Marital Status</label>
+          <select name="marital">
+            <option value="married" selected>Married</option>
+            <option value="single">Single</option>
+            <option value="divorced">Divorced</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Education</label>
+          <select name="education">
+            <option value="primary">Primary</option>
+            <option value="secondary" selected>Secondary</option>
+            <option value="tertiary">Tertiary</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Account Balance (€)</label>
+          <input type="number" name="balance" value="1500" required />
+          <span class="field-hint">Average yearly balance in euros</span>
+        </div>
+        <div class="field">
+          <label>Default Credit?</label>
+          <select name="default">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Housing Loan?</label>
+          <select name="housing">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Personal Loan?</label>
+          <select name="loan">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Campaign Info -->
+      <div class="form-group-header">
+        <div class="group-icon">📞</div>
+        <div>
+          <div class="group-title">Campaign Contact Details</div>
+          <div class="group-sub">Current & previous campaign data</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Contact Type</label>
+          <select name="contact">
+            <option value="cellular" selected>Cellular</option>
+            <option value="telephone">Telephone</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Contact Day</label>
+          <input type="number" name="day" min="1" max="31" value="15" required />
+          <span class="field-hint">Day of month (1–31)</span>
+        </div>
+        <div class="field">
+          <label>Contact Month</label>
+          <select name="month">
+            <option value="jan">January</option>
+            <option value="feb">February</option>
+            <option value="mar">March</option>
+            <option value="apr">April</option>
+            <option value="may" selected>May</option>
+            <option value="jun">June</option>
+            <option value="jul">July</option>
+            <option value="aug">August</option>
+            <option value="sep">September</option>
+            <option value="oct">October</option>
+            <option value="nov">November</option>
+            <option value="dec">December</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Call Duration (s)</label>
+          <input type="number" name="duration" min="0" value="260" required />
+          <span class="field-hint">Last contact duration in seconds</span>
+        </div>
+        <div class="field">
+          <label>Campaign Contacts</label>
+          <input type="number" name="campaign" min="1" value="2" required />
+          <span class="field-hint">Contacts during this campaign</span>
+        </div>
+        <div class="field">
+          <label>Days Since Last Contact</label>
+          <input type="number" name="pdays" min="-1" value="-1" required />
+          <span class="field-hint">-1 = not previously contacted</span>
+        </div>
+        <div class="field">
+          <label>Previous Contacts</label>
+          <input type="number" name="previous" min="0" value="0" required />
+          <span class="field-hint">Contacts before this campaign</span>
+        </div>
+        <div class="field">
+          <label>Previous Outcome</label>
+          <select name="poutcome">
+            <option value="unknown" selected>Unknown</option>
+            <option value="success">Success</option>
+            <option value="failure">Failure</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="predict-btn" id="predictBtn">
+        <span class="btn-text">Generate Prediction</span>
+        <span class="btn-loader" id="btnLoader"></span>
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-inner">
+        <div class="result-header">
+          <div class="result-label">Prediction Result</div>
+          <div class="result-tag" id="resultTag">—</div>
+        </div>
+
+        <div class="result-verdict" id="resultVerdict">
+          <div class="verdict-icon" id="verdictIcon">?</div>
+          <div class="verdict-text" id="verdictText">Run a prediction to see the result</div>
+        </div>
+
+        <div class="prob-bars" id="probBars">
+          <div class="prob-row">
+            <span class="prob-label">Subscribe (Yes)</span>
+            <div class="prob-track">
+              <div class="prob-fill prob-yes" id="yesBar" style="width:0%"></div>
+            </div>
+            <span class="prob-val" id="yesVal">—</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Not Subscribe (No)</span>
+            <div class="prob-track">
+              <div class="prob-fill prob-no" id="noBar" style="width:0%"></div>
+            </div>
+            <span class="prob-val" id="noVal">—</span>
+          </div>
+        </div>
+
+        <div class="confidence-block" id="confidenceBlock">
+          <div class="conf-label">Model Confidence</div>
+          <div class="conf-value" id="confValue">—</div>
+          <div class="conf-ring" id="confRing">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" stroke="#e8e0d5" stroke-width="6" fill="none"/>
+              <circle cx="40" cy="40" r="34" stroke="#b8a99a" stroke-width="6" fill="none"
+                stroke-dasharray="213.6" stroke-dashoffset="213.6"
+                stroke-linecap="round" transform="rotate(-90 40 40)"
+                id="confCircle"/>
+            </svg>
+            <span id="confPct">0%</span>
+          </div>
+        </div>
+
+        <div class="result-note" id="resultNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Model Info Section -->
+<section class="model-section" id="model">
+  <div class="section-header">
+    <div class="section-tag">02 — Architecture</div>
+    <h2>Model Overview</h2>
+    <p>Understanding the Random Forest classifier</p>
+  </div>
+  <div class="model-cards">
+    <div class="model-card mc-algo">
+      <div class="mc-icon">🌲</div>
+      <div class="mc-title">Random Forest</div>
+      <div class="mc-desc">Ensemble of decision trees using bagging. Each tree votes; the majority wins. Robust to overfitting and handles mixed data types well.</div>
+    </div>
+    <div class="model-card mc-data">
+      <div class="mc-icon">🏦</div>
+      <div class="mc-title">Bank Marketing Data</div>
+      <div class="mc-desc">UCI ML Repository dataset with 45,211 records from a Portuguese bank's direct marketing campaigns. Target: will client subscribe?</div>
+    </div>
+    <div class="model-card mc-features">
+      <div class="mc-icon">📊</div>
+      <div class="mc-title">16 Input Features</div>
+      <div class="mc-desc">Combines client demographics (age, job, marital, education) with campaign metrics (duration, contacts, pdays) for holistic prediction.</div>
+    </div>
+    <div class="model-card mc-output">
+      <div class="mc-icon">🎯</div>
+      <div class="mc-title">Binary Classification</div>
+      <div class="mc-desc">Predicts "yes" (client will subscribe) or "no" (will not), with probability scores for each class to quantify certainty.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Insights -->
+<section class="insights-section" id="insights">
+  <div class="section-header">
+    <div class="section-tag">03 — Insights</div>
+    <h2>Key Feature Insights</h2>
+    <p>What each feature tells the model</p>
+  </div>
+  <div class="insights-grid">
+    <div class="insight-card">
+      <div class="insight-rank">01</div>
+      <div class="insight-name">Duration</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:92%"></div></div>
+      <div class="insight-desc">Call duration is the strongest predictor. Longer calls strongly correlate with subscription.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-rank">02</div>
+      <div class="insight-name">Balance</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:76%"></div></div>
+      <div class="insight-desc">Higher account balance indicates financial stability and interest in savings products.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-rank">03</div>
+      <div class="insight-name">Age</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:68%"></div></div>
+      <div class="insight-desc">Older and younger clients (students, retired) show higher subscription rates.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-rank">04</div>
+      <div class="insight-name">Previous Outcome</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:61%"></div></div>
+      <div class="insight-desc">Prior successful campaigns are a strong positive signal for future subscription.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-rank">05</div>
+      <div class="insight-name">Pdays</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:54%"></div></div>
+      <div class="insight-desc">Days since last contact. Shorter intervals often indicate warmer leads.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-rank">06</div>
+      <div class="insight-name">Campaign</div>
+      <div class="insight-bar-wrap"><div class="insight-bar" style="width:47%"></div></div>
+      <div class="insight-desc">More contacts during a campaign negatively correlates — fewer contacts, better results.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">◈</span>
+      <span>BankSight <em>AI</em></span>
+    </div>
+    <div class="footer-info">
+      Built with Flask · Random Forest · Bank Marketing Dataset (UCI ML)
+    </div>
+    <div class="footer-note">Supervised Machine Learning Project</div>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
